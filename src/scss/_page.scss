@@ -3,6 +3,22 @@
 // Uses only Bootstrap grid/container classes plus custom rules below.
 // =============================================================================
 
+// Global border-box reset. Bootstrap normally gets this from _reboot.scss, which
+// this selective build does NOT include. Without it, `.container`/`.col`
+// (`width: 100%` + horizontal padding) overflow the viewport and cause a
+// horizontal scrollbar. This mirrors the reboot rule and needs no !important.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Belt-and-braces: never let the page scroll horizontally.
+html,
+body {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;

@@ -6,7 +6,15 @@
             "args": [
                 "-y",
                 "@upstash/context7-mcp"
-            ]
+            ],
+            "env": {
+                "DEFAULT_MINIMUM_TOKENS": ""
+            }
+        },
+        "pixso": {
+            "type": "streamable-http",
+            "url": "http://127.0.0.1:3667/mcp",
+            "disabled": false
         }
     }
 }

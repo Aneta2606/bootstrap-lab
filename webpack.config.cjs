@@ -34,6 +34,16 @@ module.exports = (env, argv) => {
             "sass-loader",
           ],
         },
+        {
+          // Plain CSS (e.g. @fontsource @font-face sheets) -> extracted into styles.css.
+          test: /\.css$/i,
+          use: [MiniCssExtractPlugin.loader, "css-loader"],
+        },
+        {
+          // Self-hosted webfonts: emit the files next to the bundle.
+          test: /\.(woff2?|eot|ttf|otf)$/i,
+          type: "asset/resource",
+        },
       ],
     },
     plugins: [

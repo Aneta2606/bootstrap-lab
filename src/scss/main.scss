@@ -1,29 +1,62 @@
 // =============================================================================
 // Bootstrap 5.3 - selective Sass build
-// Only containers + grid. NO full bootstrap.scss, NO utilities, NO components.
-// Bootstrap JS is not included at this stage.
+// Containers + grid + accordion (with the Collapse JS behaviour).
+// NO full bootstrap.scss, NO utilities, NO reboot/type, NO other components.
 // Import order follows the official Bootstrap "Include parts of Bootstrap" guide.
 // =============================================================================
 
 // 1. Functions first (so colors, SVGs, calc, etc. can be manipulated)
 @import "bootstrap/scss/functions";
 
-// 2. Default variable overrides go here (optional)
-//    Example: $grid-gutter-width: 2rem;
+// 2. Default variable overrides (after functions, before variables)
+//
+// Dark mode is not used in this project, so it is disabled. This also avoids
+// pulling in _variables-dark.scss, which the accordion's dark block references.
+$enable-dark-mode: false;
+
+// --- Accordion: values taken from the Pixso "Frequently asked questions" mockup ---
+$accordion-padding-y: .5rem; // 8px  (header = 8 + 66 line-height + 8 = 82px)
+$accordion-padding-x: 1.5rem; // 24px
+$accordion-color: #a0a0a0; // answer text
+$accordion-bg: transparent;
+$accordion-border-width: 1px;
+$accordion-border-color: rgba(254, 232, 1, .22);
+$accordion-border-radius: .75rem; // 12px
+
+$accordion-body-padding-y: 0; // top gap handled by the button padding
+$accordion-body-padding-x: 1.5rem; // 24px
+
+$accordion-button-padding-y: .5rem;
+$accordion-button-padding-x: 1.5rem;
+$accordion-button-color: #fff;
+$accordion-button-bg: transparent;
+$accordion-button-active-bg: transparent;
+$accordion-button-active-color: #fff;
+$accordion-button-focus-box-shadow: 0 0 0 .25rem rgba(255, 215, 0, .25); // keep a visible focus ring
+
+$accordion-icon-width: 2rem; // 32px
+$accordion-icon-color: #fff;
+$accordion-icon-active-color: #fff;
+$accordion-icon-transform: rotate(45deg); // "plus" turns into an "x" when open
+$accordion-icon-transition: transform .2s ease-in-out;
+$accordion-button-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='#{$accordion-icon-color}' stroke-linecap='round' stroke-width='1.5'><path d='M8 1.5v13M1.5 8h13'/></svg>");
+$accordion-button-active-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='#{$accordion-icon-color}' stroke-linecap='round' stroke-width='1.5'><path d='M8 1.5v13M1.5 8h13'/></svg>");
 
 // 3. Required variables
 @import "bootstrap/scss/variables";
 
-// 4. Default map overrides go here (optional)
-//    Example: $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px);
-
-// 5. Required remainder
+// 4. Required remainder
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
 
-// 6. Only the layout pieces we need: containers and grid
+// 5. Layout pieces we need: containers and grid
 @import "bootstrap/scss/containers";
 @import "bootstrap/scss/grid";
 
+// 6. Component: accordion + the collapse transitions its JS relies on
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/accordion";
+
 // 7. Own page styles
 @import "page";
+@import "faq-accordion";

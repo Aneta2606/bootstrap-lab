@@ -4,20 +4,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bootstrap 5.3 — контейнеры и сетка (webpack)</title>
+  <title>Bootstrap 5.3 — контейнеры, сетка и аккордеон (webpack)</title>
   <link rel="stylesheet" href="./dist/styles.css" />
-  <meta charset="utf-8">
 </head>
 
 <body>
   <header class="page-header">
     <div class="container">
-      <h1>Bootstrap 5.3 — только контейнеры и сетка</h1>
-      <p>Сборка через webpack: выборочные Sass-импорты, без утилит и компонентов.</p>
+      <h1>Bootstrap 5.3 — выборочная сборка</h1>
+      <p>Контейнеры, сетка и компонент «аккордеон» (Sass + JS Collapse).</p>
     </div>
   </header>
 
   <main>
+    <section class="faq-section">
+      <div class="container">
+        <h2 class="faq-title">Часто задаваемые вопросы</h2>
+
+        <div class="accordion faq-accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading1">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1"
+                aria-expanded="true" aria-controls="faqCollapse1">
+                1. Что такое генератор музыки на основе ИИ?
+              </button>
+            </h3>
+            <div id="faqCollapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion" aria-labelledby="faqHeading1">
+              <div class="accordion-body">
+                Генератор музыки на основе ИИ — это инструмент, который с помощью искусственного интеллекта создаёт оригинальные музыкальные треки по заданным пользователем параметрам: жанру, настроению, инструментам или темпу.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2"
+                aria-expanded="false" aria-controls="faqCollapse2">
+                2. Нужны ли музыкальные знания, чтобы им пользоваться?
+              </button>
+            </h3>
+            <div id="faqCollapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion" aria-labelledby="faqHeading2">
+              <div class="accordion-body">
+                Нет. Достаточно описать желаемое настроение, жанр или инструменты — генератор сам выполнит композицию и аранжировку.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3"
+                aria-expanded="false" aria-controls="faqCollapse3">
+                3. Могу ли я использовать музыку в коммерческих целях?
+              </button>
+            </h3>
+            <div id="faqCollapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion" aria-labelledby="faqHeading3">
+              <div class="accordion-body">
+                Да. Созданные вами треки можно использовать в собственных коммерческих проектах; актуальный объём прав указан в условиях лицензии.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4"
+                aria-expanded="false" aria-controls="faqCollapse4">
+                4. Какие жанры и стили поддерживаются?
+              </button>
+            </h3>
+            <div id="faqCollapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion" aria-labelledby="faqHeading4">
+              <div class="accordion-body">
+                Широкий набор стилей — от поп, рока и электроники до классики и кинематографичной музыки — в зависимости от заданных вами параметров.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="container">
       <div class="row grid-demo">
         <div class="col-12 col-md-6 col-lg-4">col-12 / col-md-6 / col-lg-4</div>

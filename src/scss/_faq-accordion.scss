@@ -1,0 +1,77 @@
+// =============================================================================
+// FAQ accordion - layout & effects from the Pixso mockup that have no
+// matching Bootstrap Sass variable. Imported last from main.scss.
+// No !important: these selectors win by source order / specificity.
+// =============================================================================
+
+$faq-font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$faq-border: rgba(254, 232, 1, .22);
+$faq-open-bg: #1c1a1a;
+$faq-open-shadow: 0 1px 12px rgba(255, 215, 0, .1);
+$faq-collapsed-gradient: linear-gradient(160deg, rgba(255, 255, 255, .02), rgba(255, 255, 255, .06));
+
+.faq-section {
+  padding: 4rem 1rem;
+  background-color: #0e0808;
+}
+
+.faq-title {
+  max-width: 886px;
+  margin: 0 auto 2.5rem;
+  font-family: $faq-font-family;
+  font-size: 3.125rem; // 50px
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+  text-align: center;
+}
+
+.faq-accordion {
+  display: flex; // no Sass variable -> own layout
+  flex-direction: column;
+  gap: 1rem; // 16px between cards
+  width: 100%; // never wider than the container
+  max-width: 886px; // mockup width, capped at 100% on small screens
+  margin-inline: auto;
+
+  // Separate rounded cards (Bootstrap merges items by default).
+  .accordion-item {
+    border: 1px solid $faq-border;
+    border-radius: .75rem; // 12px
+    background: $faq-collapsed-gradient;
+    backdrop-filter: blur(13.33px) saturate(1);
+    -webkit-backdrop-filter: blur(13.33px) saturate(1);
+    overflow: hidden; // clip the button background to the radius
+  }
+
+  // Solid, glowing card for the expanded item (mockup "faqs open").
+  // :has() selects the item that contains the open button - no !important.
+  .accordion-item:has(.accordion-button:not(.collapsed)) {
+    background: $faq-open-bg;
+    box-shadow: $faq-open-shadow;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .accordion-button {
+    font-family: $faq-font-family;
+    font-size: 1.5rem; // 24px
+    font-weight: 500;
+    line-height: 66px; // mockup leading
+  }
+
+  // Bootstrap draws an inset separator line on the open button; the mockup
+  // has none. Keep the focus ring intact (only target the non-focused state).
+  .accordion-button:not(.collapsed):not(:focus) {
+    box-shadow: none;
+  }
+
+  .accordion-body {
+    padding: 0 1.5rem 1.5rem; // top 0, sides 24px, bottom 24px
+    font-family: $faq-font-family;
+    font-size: 1.25rem; // 20px
+    font-weight: 500;
+    line-height: 36px;
+    color: #a0a0a0;
+  }
+}
