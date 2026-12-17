@@ -1,34 +1,34 @@
-# Журнал работы с ИИ (ai-log)
+# Р–СѓСЂРЅР°Р» СЂР°Р±РѕС‚С‹ СЃ РР (ai-log)
 
-## Задача
+## Р—Р°РґР°С‡Р°
 
-Выборочная сборка Bootstrap 5.3 через webpack: только контейнеры и сетка,
-без полного `bootstrap.scss`, утилит, компонентов и JavaScript Bootstrap.
+Р’С‹Р±РѕСЂРѕС‡РЅР°СЏ СЃР±РѕСЂРєР° Bootstrap 5.3 С‡РµСЂРµР· webpack: С‚РѕР»СЊРєРѕ РєРѕРЅС‚РµР№РЅРµСЂС‹ Рё СЃРµС‚РєР°,
+Р±РµР· РїРѕР»РЅРѕРіРѕ `bootstrap.scss`, СѓС‚РёР»РёС‚, РєРѕРјРїРѕРЅРµРЅС‚РѕРІ Рё JavaScript Bootstrap.
 
-## Использованная документация (MCP context7)
+## РСЃРїРѕР»СЊР·РѕРІР°РЅРЅР°СЏ РґРѕРєСѓРјРµРЅС‚Р°С†РёСЏ (MCP context7)
 
-- Bootstrap 5.3 — выборочные Sass-импорты, порядок обязательных партиалов
-  (источник: `.../site/src/content/docs/customize/sass.mdx`).
-- Bootstrap 5.3 — переменные и мапы сетки: `$grid-columns`,
+- Bootstrap 5.3 вЂ” РІС‹Р±РѕСЂРѕС‡РЅС‹Рµ Sass-РёРјРїРѕСЂС‚С‹, РїРѕСЂСЏРґРѕРє РѕР±СЏР·Р°С‚РµР»СЊРЅС‹С… РїР°СЂС‚РёР°Р»РѕРІ
+  (РёСЃС‚РѕС‡РЅРёРє: `.../site/src/content/docs/customize/sass.mdx`).
+- Bootstrap 5.3 вЂ” РїРµСЂРµРјРµРЅРЅС‹Рµ Рё РјР°РїС‹ СЃРµС‚РєРё: `$grid-columns`,
   `$grid-gutter-width`, `$grid-row-columns`, `$grid-breakpoints`,
-  `$container-max-widths` (источник: `.../site/src/content/docs/layout/grid.mdx`).
-- webpack / sass-loader — обработка SCSS и извлечение CSS в отдельный файл
-  (источник: `https://webpack.js.org/loaders/sass-loader/`).
+  `$container-max-widths` (РёСЃС‚РѕС‡РЅРёРє: `.../site/src/content/docs/layout/grid.mdx`).
+- webpack / sass-loader вЂ” РѕР±СЂР°Р±РѕС‚РєР° SCSS Рё РёР·РІР»РµС‡РµРЅРёРµ CSS РІ РѕС‚РґРµР»СЊРЅС‹Р№ С„Р°Р№Р»
+  (РёСЃС‚РѕС‡РЅРёРє: `https://webpack.js.org/loaders/sass-loader/`).
 
-## Принятые решения
+## РџСЂРёРЅСЏС‚С‹Рµ СЂРµС€РµРЅРёСЏ
 
-1. Bootstrap зафиксирован на `5.3.8` (major 5), другой major не применяется.
-2. Классическая цепочка загрузчиков:
+1. Bootstrap Р·Р°С„РёРєСЃРёСЂРѕРІР°РЅ РЅР° `5.3.8` (major 5), РґСЂСѓРіРѕР№ major РЅРµ РїСЂРёРјРµРЅСЏРµС‚СЃСЏ.
+2. РљР»Р°СЃСЃРёС‡РµСЃРєР°СЏ С†РµРїРѕС‡РєР° Р·Р°РіСЂСѓР·С‡РёРєРѕРІ:
    `sass-loader` -> `postcss-loader` (+ `autoprefixer`) -> `css-loader`
-   -> `mini-css-extract-plugin`. Встроенная экспериментальная CSS-поддержка
-   webpack не используется.
-3. `output.clean: true` очищает только `app/dist`; `app/index.html`
-   находится вне `output.path` и сохраняется.
-4. Bootstrap JS и CDN не подключаются.
-5. HTML использует относительные пути `./dist/styles.css` и `./dist/bundle.js`.
+   -> `mini-css-extract-plugin`. Р’СЃС‚СЂРѕРµРЅРЅР°СЏ СЌРєСЃРїРµСЂРёРјРµРЅС‚Р°Р»СЊРЅР°СЏ CSS-РїРѕРґРґРµСЂР¶РєР°
+   webpack РЅРµ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ.
+3. `output.clean: true` РѕС‡РёС‰Р°РµС‚ С‚РѕР»СЊРєРѕ `app/dist`; `app/index.html`
+   РЅР°С…РѕРґРёС‚СЃСЏ РІРЅРµ `output.path` Рё СЃРѕС…СЂР°РЅСЏРµС‚СЃСЏ.
+4. Bootstrap JS Рё CDN РЅРµ РїРѕРґРєР»СЋС‡Р°СЋС‚СЃСЏ.
+5. HTML РёСЃРїРѕР»СЊР·СѓРµС‚ РѕС‚РЅРѕСЃРёС‚РµР»СЊРЅС‹Рµ РїСѓС‚Рё `./dist/styles.css` Рё `./dist/bundle.js`.
 
-## Проверки
+## РџСЂРѕРІРµСЂРєРё
 
-- `npm install` -> создаётся `package-lock.json`, устанавливается `bootstrap@5.3.8`.
-- `npm run build` -> создаются `app/dist/bundle.js` и `app/dist/styles.css`,
-  `app/index.html` остаётся на месте.
+- `npm install` -> СЃРѕР·РґР°С‘С‚СЃСЏ `package-lock.json`, СѓСЃС‚Р°РЅР°РІР»РёРІР°РµС‚СЃСЏ `bootstrap@5.3.8`.
+- `npm run build` -> СЃРѕР·РґР°СЋС‚СЃСЏ `app/dist/bundle.js` Рё `app/dist/styles.css`,
+  `app/index.html` РѕСЃС‚Р°С‘С‚СЃСЏ РЅР° РјРµСЃС‚Рµ.

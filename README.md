@@ -1,55 +1,55 @@
 # bootstrap-project-ai
 
-Выборочная сборка Bootstrap 5.3 через webpack: только **контейнеры** и **сетка**.
-Полный `bootstrap.scss`, утилиты, компоненты и JavaScript Bootstrap **не подключаются**.
-CDN не используется.
+Р’С‹Р±РѕСЂРѕС‡РЅР°СЏ СЃР±РѕСЂРєР° Bootstrap 5.3 С‡РµСЂРµР· webpack: С‚РѕР»СЊРєРѕ **РєРѕРЅС‚РµР№РЅРµСЂС‹** Рё **СЃРµС‚РєР°**.
+РџРѕР»РЅС‹Р№ `bootstrap.scss`, СѓС‚РёР»РёС‚С‹, РєРѕРјРїРѕРЅРµРЅС‚С‹ Рё JavaScript Bootstrap **РЅРµ РїРѕРґРєР»СЋС‡Р°СЋС‚СЃСЏ**.
+CDN РЅРµ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ.
 
-## Стек
+## РЎС‚РµРє
 
 - webpack 5 + webpack-cli + webpack-dev-server
 - sass, sass-loader, css-loader
 - postcss, postcss-loader, autoprefixer
-- mini-css-extract-plugin (извлечение CSS в отдельный файл)
-- bootstrap 5.3.8 (только исходники Sass)
+- mini-css-extract-plugin (РёР·РІР»РµС‡РµРЅРёРµ CSS РІ РѕС‚РґРµР»СЊРЅС‹Р№ С„Р°Р№Р»)
+- bootstrap 5.3.8 (С‚РѕР»СЊРєРѕ РёСЃС…РѕРґРЅРёРєРё Sass)
 
-## Структура
+## РЎС‚СЂСѓРєС‚СѓСЂР°
 
 ```
 package.json, package-lock.json, webpack.config.cjs, .gitignore, README.md
 src/js/main.js
 src/scss/main.scss, src/scss/_page.scss
 app/index.html
-app/dist/styles.css, app/dist/bundle.js   (генерируются сборкой)
+app/dist/styles.css, app/dist/bundle.js   (РіРµРЅРµСЂРёСЂСѓСЋС‚СЃСЏ СЃР±РѕСЂРєРѕР№)
 docs/ai-log.md
 ```
 
-## Установка
+## РЈСЃС‚Р°РЅРѕРІРєР°
 
 ```bash
 npm install
 ```
 
-## Команды
+## РљРѕРјР°РЅРґС‹
 
 ```bash
 npm start        # dev-server (webpack serve, mode development)
-npm run build    # production-сборка (mode production)
+npm run build    # production-СЃР±РѕСЂРєР° (mode production)
 ```
 
-## Что импортируется из Bootstrap
+## Р§С‚Рѕ РёРјРїРѕСЂС‚РёСЂСѓРµС‚СЃСЏ РёР· Bootstrap
 
-В `src/scss/main.scss` подключаются только нужные партиалы в правильном порядке:
+Р’ `src/scss/main.scss` РїРѕРґРєР»СЋС‡Р°СЋС‚СЃСЏ С‚РѕР»СЊРєРѕ РЅСѓР¶РЅС‹Рµ РїР°СЂС‚РёР°Р»С‹ РІ РїСЂР°РІРёР»СЊРЅРѕРј РїРѕСЂСЏРґРєРµ:
 
 `functions` -> `variables` -> `maps` -> `mixins` -> `containers` -> `grid`
 
-Затем подключаются собственные стили страницы (`_page.scss`).
+Р—Р°С‚РµРј РїРѕРґРєР»СЋС‡Р°СЋС‚СЃСЏ СЃРѕР±СЃС‚РІРµРЅРЅС‹Рµ СЃС‚РёР»Рё СЃС‚СЂР°РЅРёС†С‹ (`_page.scss`).
 
-## Цепочка обработки SCSS
+## Р¦РµРїРѕС‡РєР° РѕР±СЂР°Р±РѕС‚РєРё SCSS
 
 `sass-loader` (SCSS -> CSS) -> `postcss-loader` + `autoprefixer` -> `css-loader`
--> `mini-css-extract-plugin` (извлечение в `app/dist/styles.css`).
+-> `mini-css-extract-plugin` (РёР·РІР»РµС‡РµРЅРёРµ РІ `app/dist/styles.css`).
 
-## Очистка при сборке
+## РћС‡РёСЃС‚РєР° РїСЂРё СЃР±РѕСЂРєРµ
 
-`output.clean: true` очищает **только** `app/dist`. Файл `app/index.html`
-лежит в `app/` (вне `output.path`) и не удаляется.
+`output.clean: true` РѕС‡РёС‰Р°РµС‚ **С‚РѕР»СЊРєРѕ** `app/dist`. Р¤Р°Р№Р» `app/index.html`
+Р»РµР¶РёС‚ РІ `app/` (РІРЅРµ `output.path`) Рё РЅРµ СѓРґР°Р»СЏРµС‚СЃСЏ.
