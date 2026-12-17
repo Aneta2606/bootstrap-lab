@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bootstrap 5.3 — контейнеры и сетка (webpack)</title>
+  <link rel="stylesheet" href="./dist/styles.css" />
+  <meta charset="utf-8">
+</head>
+
+<body>
+  <header class="page-header">
+    <div class="container">
+      <h1>Bootstrap 5.3 — только контейнеры и сетка</h1>
+      <p>Сборка через webpack: выборочные Sass-импорты, без утилит и компонентов.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="row grid-demo">
+        <div class="col-12 col-md-6 col-lg-4">col-12 / col-md-6 / col-lg-4</div>
+        <div class="col-12 col-md-6 col-lg-4">col-12 / col-md-6 / col-lg-4</div>
+        <div class="col-12 col-md-12 col-lg-4">col-12 / col-md-12 / col-lg-4</div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <div class="row grid-demo">
+        <div class="col">fluid col</div>
+        <div class="col">fluid col</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">&copy; <span data-year></span> Демонстрационная страница</div>
+  </footer>
+
+  <script src="./dist/bundle.js" defer></script>
+</body>
+
+</html>

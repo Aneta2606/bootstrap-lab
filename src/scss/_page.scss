@@ -1,0 +1,32 @@
+// =============================================================================
+// Own page styles (partial). Imported last from main.scss.
+// Uses only Bootstrap grid/container classes plus custom rules below.
+// =============================================================================
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: #212529;
+  background-color: #f8f9fa;
+}
+
+.page-header {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.grid-demo .col,
+.grid-demo [class*="col-"] {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background-color: #e9ecef;
+  border: 1px solid #dee2e6;
+  text-align: center;
+}
+
+.page-footer {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #6c757d;
+}

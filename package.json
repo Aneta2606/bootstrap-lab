@@ -1,0 +1,23 @@
+{
+  "name": "bootstrap-project-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bootstrap 5.3 selective build (containers + grid) via webpack",
+  "scripts": {
+    "start": "webpack serve --config webpack.config.cjs --mode development",
+    "build": "webpack --config webpack.config.cjs --mode production"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "bootstrap": "5.3.8",
+    "css-loader": "^7.1.2",
+    "mini-css-extract-plugin": "^2.9.2",
+    "postcss": "^8.4.49",
+    "postcss-loader": "^8.1.1",
+    "sass": "^1.83.0",
+    "sass-loader": "^16.0.4",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.0"
+  }
+}
